@@ -1,0 +1,15 @@
+build/
+compile_commands.json
+CMakeUserPresets.json
+STM32CubeF4/
+*.o
+*.d
+*.elf
+*.hex
+*.bin
+*.map
+*.lst
+*.su
+*.cyclo
+.DS_Store
+uart_flasher_web/.git.backup/

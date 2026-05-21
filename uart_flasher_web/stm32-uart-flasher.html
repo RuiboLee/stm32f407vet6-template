@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>STM32 UART Flasher</title>
+    <link rel="stylesheet" href="./stm32-uart-flasher.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>STM32 UART Flasher</h1>
+        <p class="subtitle">通过 STM32 系统 Bootloader 使用串口烧录 bin 文件</p>
+      </header>
+
+      <p id="api-warning" class="danger-note" hidden>
+        当前浏览器不支持 Web Serial，或页面不是 localhost/HTTPS 安全上下文。请使用 Chrome 或 Edge，并通过本地 HTTP 服务打开。
+      </p>
+
+      <div class="layout">
+        <section>
+          <div class="panel">
+            <h2>烧录设置</h2>
+            <div class="grid">
+              <div>
+                <label for="file">BIN 文件</label>
+                <input id="file" type="file" accept=".bin,application/octet-stream">
+              </div>
+              <div>
+                <label for="baud">波特率</label>
+                <select id="baud">
+                  <option value="115200" selected>115200</option>
+                  <option value="57600">57600</option>
+                  <option value="38400">38400</option>
+                  <option value="19200">19200</option>
+                  <option value="9600">9600</option>
+                </select>
+              </div>
+              <div>
+                <label for="address">写入地址</label>
+                <input id="address" inputmode="text" value="0x08000000">
+              </div>
+              <div>
+                <label for="go-address">启动地址</label>
+                <input id="go-address" inputmode="text" value="0x08000000">
+              </div>
+              <div>
+                <label for="timeout">超时 ms</label>
+                <input id="timeout" type="number" min="100" step="100" value="1000">
+              </div>
+              <div>
+                <label for="chunk-size">写入块大小</label>
+                <input id="chunk-size" type="number" min="4" max="256" step="4" value="256">
+              </div>
+              <div class="checkbox-row">
+                <input id="erase" type="checkbox" checked>
+                <label for="erase">写入前全片擦除</label>
+              </div>
+              <div class="checkbox-row">
+                <input id="go" type="checkbox" checked>
+                <label for="go">写入后执行 GO</label>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="connect" class="primary" type="button">选择串口</button>
+              <button id="disconnect" class="secondary" type="button" disabled>断开</button>
+              <button id="info" class="secondary" type="button" disabled>读取信息</button>
+              <button id="flash" class="primary" type="button" disabled>烧录 BIN</button>
+              <button id="unprotect" class="danger" type="button" disabled>解除读保护</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>日志</h2>
+            <pre id="log" class="log"></pre>
+            <div class="actions">
+              <button id="clear-log" class="secondary" type="button">清空日志</button>
+            </div>
+          </div>
+        </section>
+
+        <aside>
+          <div class="panel">
+            <h2>状态</h2>
+            <div class="status">
+              <div class="status-line">
+                <span>任务</span>
+                <strong id="status" class="pill idle">Idle</strong>
+              </div>
+              <div class="status-line">
+                <span>串口</span>
+                <strong id="port-name">Not connected</strong>
+              </div>
+              <div class="status-line">
+                <span>文件</span>
+                <strong id="file-name">No file selected</strong>
+              </div>
+              <div>
+                <label>进度</label>
+                <progress id="progress" value="0" max="1"></progress>
+                <p id="progress-text" class="note">0/0 bytes (0.0%)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2>接线与启动</h2>
+            <ol>
+              <li>USB-TTL <code>TX</code> 接 MCU <code>RX</code>，USB-TTL <code>RX</code> 接 MCU <code>TX</code>，共地。</li>
+              <li>将 <code>BOOT0</code> 拉高后复位或重新上电，让芯片进入系统 Bootloader。</li>
+              <li>点击“选择串口”，再点击“读取信息”确认通信正常。</li>
+              <li>选择 bin 文件后点击“烧录 BIN”。烧录完成后将 <code>BOOT0</code> 拉低并复位。</li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <h2>读保护</h2>
+            <p class="warning">“解除读保护”用于 RDP Level 1，会触发全片擦除。RDP Level 2 无法通过串口恢复。</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <script src="./stm32-uart-flasher.js"></script>
+  </body>
+</html>

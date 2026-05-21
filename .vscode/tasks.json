@@ -1,0 +1,87 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure: Debug",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--preset", "debug"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Configure: Release",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--preset", "release"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: Debug",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "debug"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "dependsOn": "Configure: Debug",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Build: Release",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "release"],
+      "dependsOn": "Configure: Release",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Clean: Debug",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "debug", "--target", "clean"],
+      "dependsOn": "Configure: Debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "Probe",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "probe"],
+      "dependsOn": "Configure: Debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "Flash",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "flash"],
+      "problemMatcher": "$gcc",
+      "dependsOn": "Configure: Debug"
+    },
+    {
+      "label": "Flash Fast",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "flash-fast"],
+      "problemMatcher": "$gcc",
+      "dependsOn": "Configure: Debug"
+    },
+    {
+      "label": "Erase",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "erase"],
+      "dependsOn": "Configure: Debug",
+      "problemMatcher": []
+    },
+    {
+      "label": "Unlock",
+      "type": "shell",
+      "command": "cmake",
+      "args": ["--build", "--preset", "unlock"],
+      "dependsOn": "Configure: Debug",
+      "problemMatcher": []
+    }
+  ]
+}

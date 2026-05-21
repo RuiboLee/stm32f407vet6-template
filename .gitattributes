@@ -1,0 +1,25 @@
+* text=auto
+
+*.c text
+*.h text
+*.s text
+*.ld text
+*.cmake text
+CMakeLists.txt text
+CMakePresets.json text
+*.md text
+*.html text
+*.css text
+*.js text
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.elf binary
+*.bin binary
+*.hex binary
+
+Drivers/** linguist-vendored

@@ -1,0 +1,111 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "arm-gcc-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "FIRMWARE_TARGET": "key_oled"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug (Arm GCC)",
+      "inherits": "arm-gcc-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release (Arm GCC)",
+      "inherits": "arm-gcc-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "Release with Debug Info (Arm GCC)",
+      "inherits": "arm-gcc-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "minsizerel",
+      "displayName": "Minimum Size Release (Arm GCC)",
+      "inherits": "arm-gcc-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "MinSizeRel"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "Build Debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "release",
+      "displayName": "Build Release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "Build Release with Debug Info",
+      "configurePreset": "relwithdebinfo"
+    },
+    {
+      "name": "minsizerel",
+      "displayName": "Build Minimum Size Release",
+      "configurePreset": "minsizerel"
+    },
+    {
+      "name": "flash",
+      "displayName": "Flash Debug",
+      "configurePreset": "debug",
+      "targets": ["flash"]
+    },
+    {
+      "name": "flash-fast",
+      "displayName": "Flash Debug Fast",
+      "configurePreset": "debug",
+      "targets": ["flash_fast"]
+    },
+    {
+      "name": "flash-reset-halt",
+      "displayName": "Flash Debug and Halt",
+      "configurePreset": "debug",
+      "targets": ["flash_reset_halt"]
+    },
+    {
+      "name": "erase",
+      "displayName": "Erase Chip",
+      "configurePreset": "debug",
+      "targets": ["erase"]
+    },
+    {
+      "name": "unlock",
+      "displayName": "Unlock RDP Level 1",
+      "configurePreset": "debug",
+      "targets": ["unlock"]
+    },
+    {
+      "name": "probe",
+      "displayName": "Probe Target",
+      "configurePreset": "debug",
+      "targets": ["probe"]
+    }
+  ]
+}
